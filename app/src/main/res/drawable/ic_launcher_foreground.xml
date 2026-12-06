@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Coding Brackets [ ] in Emerald Green -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 32,32 L 20,32 L 20,76 L 32,76"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#00E676" />
+        
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 76,32 L 88,32 L 88,76 L 76,76"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#00E676" />
+
+    <!-- Central Forged Core (Stylized Anvil / Diamond) -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M 36,46 L 72,46 L 72,52 L 64,52 L 60,62 L 68,62 L 68,66 L 40,66 L 40,62 L 48,62 L 44,52 L 36,52 Z" />
+        
+    <path
+        android:fillColor="#05C46B"
+        android:pathData="M 54,34 L 59,42 L 49,42 Z" />
+</vector>

@@ -1,0 +1,55 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: Repository Hygiene Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify no secret or build files are tracked
+        run: |
+          if git ls-files | grep -E '(\.env($|\.)|\.jks$|\.keystore$|google-services\.json$|local\.properties$|^build/|^app/build/)' | grep -v '^\.env\.example$'; then
+            echo "Forbidden sensitive or build artifact files are tracked in git."
+            exit 1
+          fi
+
+  build-and-test:
+    name: Build & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.3.1
+
+      - name: Run unit tests and debug build
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew testDebugUnitTest assembleDebug --stacktrace
+          else
+            gradle testDebugUnitTest assembleDebug --stacktrace
+          fi

@@ -1,0 +1,29 @@
+# Gradle & build artifacts
+.gradle/
+build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# IDE & OS
+*.iml
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+Thumbs.db
+
+# Local configuration & secrets (never commit)
+local.properties
+/local.properties
+*.jks
+*.keystore
+google-services.json
+.env
+.env.*
+!.env.example

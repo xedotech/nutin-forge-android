@@ -1,0 +1,7 @@
+{
+  "name": "NUTIN Forge",
+  "description": "An ultra-modern generative design engine for software architecture, user flows, and checklists powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
